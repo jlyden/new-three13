@@ -1,4 +1,4 @@
-import { CardDomain } from "./card";
+import { CardDomain } from './card';
 
 export interface CreateRoundReturnDomain {
   visibleCard: CardDomain;

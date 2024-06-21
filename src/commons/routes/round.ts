@@ -1,7 +1,7 @@
 import express from 'express';
 import { handleCreateRound, handleDeleteRound, handleGetRound, handleUpdateRoundDiscard, handleUpdateRoundDraw } from '../../round/round-controller';
 
-const ROUND_ROUTE = `/game/:gameId/round/:roundNumber`;
+const ROUND_ROUTE = `/game/:gameVisibleId/round/:roundNumber`;
 
 const round = express.Router();
 

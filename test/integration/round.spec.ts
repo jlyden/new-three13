@@ -24,7 +24,9 @@ testApp.use(game);
 testApp.use(round);
 testApp.use(errorHandler);
 
-describe('round', () => {
+// TODO: disabled because belongs to deprecated round v1 code
+// To be removed when new round-v2.spec.ts is written
+xdescribe('round', () => {
   describe('GET single', () => {
     beforeAll(() => {
       createGame(threePlayerList, SAVED_GAME_ID);

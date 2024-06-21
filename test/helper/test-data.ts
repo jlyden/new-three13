@@ -35,3 +35,9 @@ export const cardS8 = { suit: SUITS.Spade, value: 8 };
 export const cardS9 = { suit: SUITS.Spade, value: 9 };
 export const cardS10 = { suit: SUITS.Spade, value: 10 };
 export const cardS13 = { suit: SUITS.Spade, value: 13 };
+
+export const startingPlayerListThreeUsers = {
+  0: { userId: 1, gameScore: 0 },
+  1: { userId: 2, gameScore: 0 },
+  2: { userId: 3, gameScore: 0 },
+};

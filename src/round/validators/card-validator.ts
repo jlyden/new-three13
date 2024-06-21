@@ -1,5 +1,5 @@
-import Joi from "joi";
-import { SUITS } from "../domains/card";
+import Joi from 'joi';
+import { SUITS } from '../domains/card';
 
 const validSuits = Object.values(SUITS).join(',');
 

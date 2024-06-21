@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 
-import { saveToCache, getFromCache, deleteFromCache } from "../commons/utils/cache";
-import { GameDomain } from "./domains/game";
+import { saveToCache, getFromCache, deleteFromCache } from '../commons/utils/cache';
+import { GameDomain } from './domains/game';
 
 export const GAME_STARTING_ROUND_NUMBER = 3;
 
@@ -41,4 +41,3 @@ export function deleteGame(gameId: string): void {
 export function saveGame(game: GameDomain) {
   saveToCache(game.id, game);
 }
-

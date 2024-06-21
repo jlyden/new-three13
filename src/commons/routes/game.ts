@@ -3,8 +3,8 @@ import { handleCreateGame, handleDeleteGame, handleGetGame } from '../../game/ga
 
 const game = express.Router();
 
-game.get('/game/:gameId', handleGetGame);
+game.get('/game/:gameVisibleId', handleGetGame);
 game.post('/game', handleCreateGame);
-game.delete('/game/:gameId', handleDeleteGame);
+game.delete('/game/:gameVisibleId', handleDeleteGame);
 
 export { game };

@@ -1,5 +1,5 @@
 import { CardDomain } from './domains/card';
-import { assembleDeck, shuffleCards } from "../commons/utils/deck";
+import { assembleDeck, shuffleCards } from '../commons/utils/deck';
 import { getIndexOfRoundFirstPlayer } from '../commons/utils/player';
 import { RoundDomain } from './domains/round';
 import { ApiError, cardNotFoundError } from '../commons/errors/api-error';
@@ -53,7 +53,7 @@ export class Round {
 
   /**
    * In three13, players are dealt different count of cards each round
-   * Round 1 = 3 cards; Round 2 = 4 cards; etc, until Round 10 = 13 cards.
+   * Round 3 = 3 cards; Round 4 = 4 cards; etc, until Round 13 = 13 cards.
    */
    private dealHands(roundNumber: number, playerList: string[]): HandDomain {
     const cardCount = roundNumber;

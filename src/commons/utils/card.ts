@@ -1,5 +1,5 @@
-import { CardDomain } from "../../round/domains/card";
-import { ApiError, badRequestError } from "../errors/api-error";
+import { CardDomain } from '../../round/domains/card';
+import { ApiError, badRequestError } from '../errors/api-error';
 
 /**
  * Returns new CardDomain[] with cardToRemove taken out

@@ -1,7 +1,7 @@
-import { NextFunction, Request, Response } from "express";
-import { ApiError, badRequestError, HttpCode } from "../commons/errors/api-error";
-import { createGame, deleteGame, getGame } from "./game-service";
-import { gameRouteSchema } from "./validators/game-route-validator";
+import { NextFunction, Request, Response } from 'express';
+import { ApiError, badRequestError, HttpCode } from '../commons/errors/api-error';
+import { createGame, deleteGame, getGame } from './game-service';
+import { gameRouteSchema } from './validators/game-route-validator';
 
 /**
  * Handler for GET /game/:gameId
