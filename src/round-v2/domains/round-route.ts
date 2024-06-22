@@ -1,4 +1,4 @@
 export interface RoundRouteDomain {
-  gameId: string;
+  gameVisibleId: string;
   roundNumber: number;
 }

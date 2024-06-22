@@ -1,6 +1,6 @@
 import express, { Express } from 'express'
 import request from 'supertest'
-import { game } from '../../src/commons/routes/game-v2'
+import { game } from '../../src/routes/game-v2'
 import { errorHandler } from '../../src/commons/middleware/error-handler'
 import { createGame } from '../../src/game-v2/game-service-v2'
 import { flushCache } from '../../src/commons/utils/cache'
@@ -54,11 +54,11 @@ describe('game', () => {
     })
 
     it('returns successfully with gameId passed', async () => {
-      const randomVisibleGameId = generateVisibleId()
-      const createGameParams = { playerList: threePlayerIds, gameVisibleId: randomVisibleGameId }
+      const randomGameVisibleId = generateVisibleId()
+      const createGameParams = { playerList: threePlayerIds, gameVisibleId: randomGameVisibleId }
       const { body, status } = await request(testApp).post('/game').send(createGameParams)
       expect(status).toEqual(HttpCode.CREATED)
-      expect(body).toBe(randomVisibleGameId)
+      expect(body).toBe(randomGameVisibleId)
 
       // TODO: check for round and hand creation
     })

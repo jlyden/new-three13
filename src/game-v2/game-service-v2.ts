@@ -1,21 +1,21 @@
+import { game } from '../routes/game'
 import { deleteFromCache, generateVisibleId, getFromCache, getNextId, saveToCache } from '../commons/utils'
 import { createRound } from '../round-v2/round-service-v2'
 import { GameDomainV2, PlayerList } from './domains/game-v2'
 
 const GAME_STARTING_ROUND_NUMBER = 3
-const FIRST_PLAYER_INDEX = 0
 
 /**
  * Create new Game, including first round
  * return game.visibleId
  */
 export function createGame(playerIds: number[], gameVisibleId?: string): string {
-  const id = getNextId('game')
+  const gameId = getNextId('game')
   const visibleId = gameVisibleId ?? generateVisibleId()
   const playerList = preparePlayerList(playerIds)
   
   const game: GameDomainV2 = {
-    id,
+    id: gameId,
     visibleId,
     playerList,
     currentRoundNumber: GAME_STARTING_ROUND_NUMBER,
@@ -23,14 +23,13 @@ export function createGame(playerIds: number[], gameVisibleId?: string): string 
   }
   saveGame(game)
 
-  createRound(id, GAME_STARTING_ROUND_NUMBER, FIRST_PLAYER_INDEX, playerIds)
+  createRound(visibleId, GAME_STARTING_ROUND_NUMBER, playerIds)
 
   return visibleId
 }
 
 /**
  * Retrieve Game
- * return GameDomain
  */
 export function getGame(gameVisibleId: string): GameDomainV2 {
   const cacheKey = generateGameCacheKey(gameVisibleId)
@@ -38,11 +37,15 @@ export function getGame(gameVisibleId: string): GameDomainV2 {
 }
 
 /**
- * Delete Game
+ * Soft delete of Game
  */
-export function deleteGame(gameVisibleId: string): void {
-  const cacheKey = generateGameCacheKey(gameVisibleId)
-  return deleteFromCache(cacheKey)
+export function makeGameInactive(gameVisibleId: string): void {
+  const game = getGame(gameVisibleId)
+  const updatedGame: GameDomainV2 = {
+    ...game,
+    active: false,
+  }
+  saveGame(updatedGame)
 }
 
 function saveGame(game: GameDomainV2) {

@@ -1,5 +1,5 @@
 import express from 'express';
-import { handleCreateGame, handleDeleteGame, handleGetGame } from '../../game-v2/game-controller-v2';
+import { handleCreateGame, handleDeleteGame, handleGetGame } from '../game-v2/game-controller-v2';
 
 const game = express.Router();
 

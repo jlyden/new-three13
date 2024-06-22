@@ -1,6 +1,6 @@
 export interface RoundDomainV2 {
   id: number
-  gameId: number
+  gameVisibleId: string
   roundNumber: number
   currentPlayerIndex: number
   deck: number[]

@@ -1,17 +1,14 @@
 import { getFromCache, saveToCache } from '../commons/utils'
-import { RoundDomainV2 } from '../round-v2/domains/round-v2';
 import { HandDomainV2 } from './domains/hand-v2'
 
 /**
  * In three13, players are dealt increasing counts of cards each round
  * First Round = 3 cards; Second = 4; etc, until Tenth = 13 cards
  */
-export function dealHands(round: RoundDomainV2, playerIdList: number[]): number[] {
-  const cardCount = round.roundNumber
+export function dealHands(roundId: number, deck: number[], cardCount: number, playerIdList: number[]): number[] {
   const playerCount = playerIdList.length
   const dealCount = cardCount * playerCount
 
-  const deck = round.deck
   const cardsToDeal = deck.slice(0, dealCount + 1)
   const remainingDeck = deck.slice(dealCount)
 
@@ -20,7 +17,7 @@ export function dealHands(round: RoundDomainV2, playerIdList: number[]): number[
     const sliceTop = index + cardCount + 1
     const playerCards = cardsToDeal.slice(sliceBottom, sliceTop)
     const playerHand = {
-      roundId: round.id,
+      roundId: roundId,
       userId: playerIdList[index],
       cardIds: playerCards,
     }
@@ -35,9 +32,32 @@ export function getHand(roundId: number, userId: number): HandDomainV2 {
   return getFromCache(cacheKey) as HandDomainV2
 }
 
-function saveHand(hand: HandDomainV2) {
+export function saveHand(hand: HandDomainV2) {
   const cacheKey = generateHandCacheKey(hand.roundId, hand.userId)
   saveToCache(cacheKey, hand);
+}
+
+export function addCardToHand(hand: HandDomainV2, cardId: number) {
+  const cards = hand.cardIds
+  cards.push(cardId);
+  
+  const updatedHand: HandDomainV2 = {
+    ...hand,
+    cardIds: cards,
+  }
+  saveHand(updatedHand)
+}
+
+export function removeCardFromHand(hand: HandDomainV2, cardId: number) {
+  const cards = hand.cardIds
+  const discardIndex = cards.indexOf(cardId)
+  cards.splice(discardIndex, 1)
+
+  const updatedHand: HandDomainV2 = {
+    ...hand,
+    cardIds: cards,
+  }
+  saveHand(updatedHand)
 }
 
 function generateHandCacheKey(roundId: number, userId: number) {

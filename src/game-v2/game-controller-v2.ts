@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express'
 import { ApiError, badRequestError, HttpCode } from '../commons/errors/api-error'
-import { createGame, deleteGame, getGame } from './game-service-v2'
+import { createGame, makeGameInactive, getGame } from './game-service-v2'
 import { gameRouteSchema } from './validators/game-route-validator-v2'
 import { gameCreateBodySchema } from './validators/game-create-body-validator'
 
@@ -33,12 +33,13 @@ export function handleCreateGame(req: Request, res: Response, next: NextFunction
 
 /**
  * Handler for DELETE /game/:gameVisibleId
+ * Soft delete
  */
 export function handleDeleteGame(req: Request, res: Response, next: NextFunction) {
   try {
     const gameVisibleId = getGameRouteParams(req)
-    deleteGame(gameVisibleId)
-    const result = { 'message': `Game deleted: ${gameVisibleId}` }
+    makeGameInactive(gameVisibleId)
+    const result = { 'message': `Game inactive: ${gameVisibleId}` }
     res.json(result)
   } catch (error) {
     next(error)

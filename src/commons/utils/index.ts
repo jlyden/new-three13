@@ -1,5 +1,5 @@
-import { deleteFromCache, getFromCache, saveToCache } from './cache'
+import { getFromCache, getNextId, saveToCache } from './cache'
+import { getIndexOfRoundFirstPlayer } from './player'
 import { generateVisibleId } from './visible-id'
-import { getNextId } from './cache'
 
-export { deleteFromCache, generateVisibleId, getFromCache, getNextId, saveToCache }
+export { generateVisibleId, getFromCache, getIndexOfRoundFirstPlayer, getNextId, saveToCache }
