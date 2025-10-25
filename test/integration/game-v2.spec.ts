@@ -1,6 +1,7 @@
 import express, { Express } from 'express'
 import request from 'supertest'
-import { game } from '../../src/routes/game-v2'
+
+import { game } from '../../src/routes'
 import { errorHandler } from '../../src/commons/middleware/error-handler'
 import { createGame } from '../../src/game-v2/game-service-v2'
 import { flushCache } from '../../src/commons/utils/cache'
@@ -19,7 +20,7 @@ testApp.use(errorHandler)
 
 describe('game', () => {
   describe('GET single', () => {
-    beforeEach(() => {
+    beforeAll(() => {
       createGame(threePlayerIds, savedGameVisibleId)
     })
 
@@ -53,17 +54,15 @@ describe('game', () => {
       flushCache()
     })
 
-    it('returns successfully with gameId passed', async () => {
+    it('returns successfully with gameVisibleId passed', async () => {
       const randomGameVisibleId = generateVisibleId()
       const createGameParams = { playerList: threePlayerIds, gameVisibleId: randomGameVisibleId }
       const { body, status } = await request(testApp).post('/game').send(createGameParams)
       expect(status).toEqual(HttpCode.CREATED)
       expect(body).toBe(randomGameVisibleId)
-
-      // TODO: check for round and hand creation
     })
 
-    it('returns successfully without gameId passed', async () => {
+    it('returns successfully without gameVisbleId passed', async () => {
       const createGameParams = { playerList: threePlayerIds }
       const { body, status } = await request(testApp).post('/game').send(createGameParams)
       expect(status).toEqual(HttpCode.CREATED)
@@ -87,8 +86,8 @@ describe('game', () => {
       flushCache()
     });
   
-    it('returns successfully when game is found and deleted', async () => {
-      const expectedReturn = { 'message': `Game deleted: ${savedGameVisibleId}` }
+    it('returns successfully when game is found and inactivated', async () => {
+      const expectedReturn = { 'message': `Game inactive: ${savedGameVisibleId}` }
       let { body, status } = await request(testApp).delete(`/game/${savedGameVisibleId}`)
       expect(status).toEqual(HttpCode.OK)
       expect(body).toEqual(expectedReturn);

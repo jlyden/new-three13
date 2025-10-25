@@ -1,8 +1,9 @@
 import { NextFunction, Request, Response } from 'express'
-import { drawCard, getRound, processDiscard } from './round-service-v2'
+
 import { ApiError, badRequestError } from '../commons/errors/api-error'
-import { getGame } from '../game/game-service'
+import { getGame } from '../game-v2/game-service-v2'
 import { RoundRouteDomain } from './domains/round-route'
+import { drawCard, getRound, processDiscard } from './round-service-v2'
 import { roundRouteSchema } from './validators/round-route-validator'
 import { DrawRouteDomain } from './domains/draw-route'
 import { drawRouteSchema } from './validators/draw-route-validator'
@@ -94,8 +95,8 @@ function getDiscardBodyParams(req: Request): DiscardBodyDomain {
  */
 function ensureValidRoundRouteParam(gameVisibleId: string, round: number): void {
   const gameInfo = getGame(gameVisibleId);
-  if (gameInfo.roundNumber != round) {
-    const message = `ensureValidRoundRouteParams: unexpected round number. gameVisibleId: ${gameVisibleId} | expected roundNumber: ${gameInfo.roundNumber} | passed: ${round}`;
+  if (gameInfo.currentRoundNumber != round) {
+    const message = `ensureValidRoundRouteParams: unexpected round number. gameVisibleId: ${gameVisibleId} | expected roundNumber: ${gameInfo.currentRoundNumber} | passed: ${round}`;
     throw new ApiError({ ...badRequestError, message });
   }
   return;

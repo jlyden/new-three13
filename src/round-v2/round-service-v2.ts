@@ -1,7 +1,9 @@
 import { ApiError, badRequestError, cardNotFoundError, serverError } from '../commons/errors/api-error'
 import { getFromCache, getIndexOfRoundFirstPlayer, getNextId, saveToCache } from '../commons/utils'
+import { getNextPlayerIndex } from '../commons/utils/player'
 import { getShuffledDeck } from '../deck-v2/deck-v2'
-import { addCardToHand, dealHands, getHand, removeCardFromHand, saveHand } from '../hand-v2/hand-service-v2'
+import { getGame } from '../game-v2/game-service-v2'
+import { addCardToHand, dealHands, getHand, removeCardFromHand } from '../hand-v2/hand-service-v2'
 import { RoundDomainV2 } from './domains/round-v2'
 
 interface DeckCards {
@@ -9,13 +11,14 @@ interface DeckCards {
   deck: number[]
 }
 
+const RAN_OUT_OF_CARDS = 'ran out of cards in deck'
+
 export enum DrawSource {
   DECK = 'deck',
   VISIBLE = 'visible',
 }
 
-const EMPTY_CARD_ID = 0
-const RAN_OUT_OF_CARDS = 'ran out of cards in deck'
+export const EMPTY_CARD_ID = 0
 
 export function createRound(
   gameVisibleId: string,
@@ -67,10 +70,12 @@ export function drawCard(gameVisibleId: string, roundNumber: number, userId: num
 
   let updatedRound: RoundDomainV2
 
+  let nextCardId = EMPTY_CARD_ID
+  let deck = round.deck
+  let visibleCardId = round.visibleCardId
+
   switch (source) {
     case DrawSource.DECK:
-      let nextCardId = EMPTY_CARD_ID
-      let deck = round.deck;
       ({ nextCardId, deck } = getNextCardId(deck))
 
       addCardToHand(playerHand, nextCardId)
@@ -81,14 +86,13 @@ export function drawCard(gameVisibleId: string, roundNumber: number, userId: num
       }
       break;
     case DrawSource.VISIBLE:
-      let visibleCardId = round.visibleCardId
       if (!visibleCardId) {
         const message = `drawCard: Unable to retrieve visibleCard for roundId: ${round.id}`;
         throw new ApiError({ ...serverError, message });
       }
 
       addCardToHand(playerHand, visibleCardId)
-      visibleCardId = EMPTY_CARD_ID;
+      visibleCardId = EMPTY_CARD_ID
 
       updatedRound = {
         ...round,
@@ -106,6 +110,7 @@ export function drawCard(gameVisibleId: string, roundNumber: number, userId: num
 
 // TODO: Validate in middleware that it is this player's turn
 export function processDiscard(gameVisibleId: string, roundNumber: number, userId: number, discardCardId: number, dispatch: boolean) {
+  const game = getGame(gameVisibleId)
   const round = getRound(gameVisibleId, roundNumber)
   const playerHand = getHand(round.id, userId)
 
@@ -115,9 +120,12 @@ export function processDiscard(gameVisibleId: string, roundNumber: number, userI
   }
 
   removeCardFromHand(playerHand, discardCardId)
+  const nextPlayerIndex = getNextPlayerIndex(round.currentPlayerIndex, Object.keys(game.playerList).length)
+
   const updatedRound: RoundDomainV2 = {
     ...round,
     visibleCardId: discardCardId,
+    currentPlayerIndex: nextPlayerIndex,
   }
   saveRound(updatedRound)
 

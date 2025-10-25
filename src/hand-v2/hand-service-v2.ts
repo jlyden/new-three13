@@ -1,3 +1,4 @@
+import { ApiError, badRequestError } from '../commons/errors/api-error'
 import { getFromCache, saveToCache } from '../commons/utils'
 import { HandDomainV2 } from './domains/hand-v2'
 
@@ -51,6 +52,10 @@ export function addCardToHand(hand: HandDomainV2, cardId: number) {
 export function removeCardFromHand(hand: HandDomainV2, cardId: number) {
   const cards = hand.cardIds
   const discardIndex = cards.indexOf(cardId)
+  if (discardIndex === -1) {
+    const message = `removeCardFromHand error! cards: ${JSON.stringify(cards)} | discard: ${cardId}`;
+    throw new ApiError({ ...badRequestError, message });
+  }
   cards.splice(discardIndex, 1)
 
   const updatedHand: HandDomainV2 = {

@@ -2,10 +2,9 @@ import express, { Express, Router } from 'express'
 import helmet from 'helmet'
 import dotenv from 'dotenv'
 
-import { round } from './routes/round'
-import { game } from './routes/game'
 import { errorHandler } from './commons/middleware/error-handler'
 import { seedUsers } from './user-v2/user-service'
+import { game, round } from './routes'
 
 dotenv.config();
 

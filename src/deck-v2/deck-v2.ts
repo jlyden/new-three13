@@ -2,7 +2,7 @@ export function getShuffledDeck() {
   return shuffleArray(STARTING_DECK);
 }
 
-const STARTING_DECK = [
+export const STARTING_DECK = [
   103,
   104,
   105,

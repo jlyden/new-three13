@@ -1,9 +1,8 @@
-import { game } from '../routes/game'
-import { deleteFromCache, generateVisibleId, getFromCache, getNextId, saveToCache } from '../commons/utils'
+import { generateVisibleId, getFromCache, getNextId, saveToCache } from '../commons/utils'
 import { createRound } from '../round-v2/round-service-v2'
 import { GameDomainV2, PlayerList } from './domains/game-v2'
 
-const GAME_STARTING_ROUND_NUMBER = 3
+export const GAME_STARTING_ROUND_NUMBER = 3
 
 /**
  * Create new Game, including first round

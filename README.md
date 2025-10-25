@@ -14,6 +14,8 @@ npm run serve
 ```
 
 ## TODO
+* consolidate imports/exports
+* ensure full (as possible) test coverage after refactor with cardIds
 * circle back to processDiscard with dispatch = true
 * add & setup inversify
 
